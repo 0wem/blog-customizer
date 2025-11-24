@@ -3,7 +3,6 @@
 	left: 0;
 	width: 616px;
 	height: 100%;
-	overflow: scroll;
 	transform: translate(-616px);
 	transition: transform 0.5s ease;
 }
@@ -25,8 +24,15 @@
 	border-right: 1px solid #000000;
 }
 
+.header {
+	display: flex;
+	align-items: center;
+	margin-bottom: 0;
+}
+
 .bottomContainer {
 	display: flex;
-	justify-content: space-between;
+	justify-content: flex-start;
+	gap: 0;
 	margin-top: auto;
 }
