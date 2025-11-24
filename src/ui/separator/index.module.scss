@@ -1,5 +1,41 @@
 .separator {
+	width: 554px;
+	height: 50px;
+	margin: 0;
+	padding: 0;
+	background: rgb(255 255 255 / 100%);
+}
+
+.separatorWhite {
+	background: rgb(255 255 255 / 100%);
+}
+
+.doubleSeparator {
+	display: flex;
+	flex-direction: column;
+	width: 554px;
+	margin: 0;
+	padding: 0;
+}
+
+.separatorBlock {
+	width: 100%;
+	height: 50px;
+	margin: 0;
+	padding: 0;
+	background: rgb(255 255 255 / 100%);
+}
+
+.separatorDivider {
 	width: 100%;
 	height: 1px;
-	background: #000000;
+	background: #d7d7d7;
+}
+
+.separatorButtons {
+	width: 194px;
+	height: 48px;
+	margin: 0;
+	padding: 0;
+	background: rgb(255 255 255 / 100%);
 }

@@ -12,12 +12,16 @@
 	position: absolute;
 	top: 50%;
 	right: 6px;
+	z-index: 1;
 	width: 24px;
+	height: 24px;
 	margin-top: -12px;
-	transition: transform 0.2s ease-in-out, margin-top 0.2s ease-in-out;
+	transition: transform 0.2s ease-in-out;
+	pointer-events: none;
 }
 
 .placeholder {
+	position: relative;
 	display: flex;
 	justify-content: flex-start;
 	align-items: center;
@@ -35,7 +39,6 @@
 }
 
 .selectWrapper[data-is-active='true'] .arrow {
-	margin-top: -14px;
 	transform: rotate(180deg);
 }
 
@@ -78,7 +81,43 @@
 }
 
 .option:hover {
-	background: var(--grey, #c4c4c4);
+	background-color: #eeeeee;
+}
+
+.option:active {
+	background-color: #d7d7d7;
+}
+
+.optionDisabled {
+	position: relative;
+	cursor: not-allowed;
+}
+
+.optionDisabled::after {
+	position: absolute;
+	top: 50%;
+	left: 17px;
+	z-index: 2;
+	width: 35px;
+	height: 35px;
+	background-image: repeating-linear-gradient(
+		45deg,
+		transparent,
+		transparent 3px,
+		rgb(0 0 0 / 15%) 3px,
+		rgb(0 0 0 / 15%) 4px
+	);
+	transform: translateY(-50%);
+	pointer-events: none;
+	content: '';
+}
+
+.optionDisabled:hover {
+	background-color: transparent !important;
+}
+
+.optionDisabled:active {
+	background-color: transparent !important;
 }
 
 @mixin option-color-before {
@@ -202,6 +241,67 @@
 }
 
 .option-narrow::before {
+	@include option-width-before;
+	background-image: url('../../images/narrow.svg');
+}
+
+// Стили для placeholder (выбранного значения) - цветные квадратики
+
+.placeholder.option-black::before {
+	@include option-color-before;
+	background-color: #000000;
+}
+
+.placeholder.option-white::before {
+	@include option-color-before;
+	box-sizing: border-box;
+	background-color: #ffffff;
+	border: 1px solid #000000;
+}
+
+.placeholder.option-gray::before {
+	@include option-color-before;
+	background-color: #c4c4c4;
+}
+
+.placeholder.option-pink::before {
+	@include option-color-before;
+	background-color: #feafe8;
+}
+
+.placeholder.option-fuchsia::before {
+	@include option-color-before;
+	background-color: #fd24af;
+}
+
+.placeholder.option-yellow::before {
+	@include option-color-before;
+	background-color: #ffc802;
+}
+
+.placeholder.option-green::before {
+	@include option-color-before;
+	background-color: #80d994;
+}
+
+.placeholder.option-blue::before {
+	@include option-color-before;
+	background-color: #6fc1fd;
+}
+
+.placeholder.option-purple::before {
+	@include option-color-before;
+	background-color: #5f0dee;
+}
+
+// Стили для placeholder - иконки ширины
+
+.placeholder.option-wide::before {
+	@include option-width-before;
+	background-image: url('../../images/wide.svg');
+}
+
+.placeholder.option-narrow::before {
 	@include option-width-before;
 	background-image: url('../../images/narrow.svg');
 }

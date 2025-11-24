@@ -9,16 +9,25 @@ export type OnClick = () => void;
 type ArrowButtonProps = {
 	isOpen: boolean;
 	onClick: OnClick;
+	insideSidebar?: boolean;
 };
 
-export const ArrowButton = ({ isOpen, onClick }: ArrowButtonProps) => {
+export const ArrowButton = ({
+	isOpen,
+	onClick,
+	insideSidebar = false,
+}: ArrowButtonProps) => {
 	return (
 		/* Не забываем указаывать role и aria-label атрибуты для интерактивных элементов */
 		<div
 			role='button'
 			aria-label='Открыть/Закрыть форму параметров статьи'
 			tabIndex={0}
-			className={clsx(styles.container, { [styles.container_open]: isOpen })}
+			className={clsx(
+				styles.container,
+				{ [styles.container_open]: isOpen && !insideSidebar },
+				{ [styles.container_inside]: insideSidebar }
+			)}
 			onClick={onClick}>
 			<img
 				src={arrow}

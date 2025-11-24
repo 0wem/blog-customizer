@@ -18,10 +18,19 @@ type SelectProps = {
 	onChange?: (selected: OptionType) => void;
 	onClose?: () => void;
 	title?: string;
+	disabledOptions?: OptionType[];
 };
 
 export const Select = (props: SelectProps) => {
-	const { options, placeholder, selected, onChange, onClose, title } = props;
+	const {
+		options,
+		placeholder,
+		selected,
+		onChange,
+		onClose,
+		title,
+		disabledOptions = [],
+	} = props;
 	const [isOpen, setIsOpen] = useState<boolean>(false);
 	const rootRef = useRef<HTMLDivElement>(null);
 	const placeholderRef = useRef<HTMLDivElement>(null);
@@ -67,7 +76,6 @@ export const Select = (props: SelectProps) => {
 						styles.placeholder,
 						(styles as Record<string, string>)[optionClassName]
 					)}
-					data-status={status}
 					data-selected={!!selected?.value}
 					onClick={handlePlaceHolderClick}
 					role='button'
@@ -86,13 +94,19 @@ export const Select = (props: SelectProps) => {
 					<ul className={styles.select} data-testid='selectDropdown'>
 						{options
 							.filter((option) => selected?.value !== option.value)
-							.map((option) => (
-								<Option
-									key={option.value}
-									option={option}
-									onClick={() => handleOptionClick(option)}
-								/>
-							))}
+							.map((option) => {
+								const isDisabled = disabledOptions.some(
+									(disabledOption) => disabledOption.value === option.value
+								);
+								return (
+									<Option
+										key={option.value}
+										option={option}
+										onClick={() => handleOptionClick(option)}
+										disabled={isDisabled}
+									/>
+								);
+							})}
 					</ul>
 				)}
 			</div>
